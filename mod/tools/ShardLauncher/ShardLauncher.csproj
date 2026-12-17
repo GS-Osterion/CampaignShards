@@ -1,0 +1,14 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Запуск N скрытых шардов (DedicatedServer.exe) на одной машине без окон и без сети — проверка этапа 2. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Просмотрщик кривых — рядом с запускателем: после прогона он кладёт копию с данными в <work>\logs\curves.html (J50). -->
+    <None Include="..\curves.html" Link="curves.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

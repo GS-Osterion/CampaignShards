@@ -1,0 +1,111 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Тексты мода, видимые игроку (J60; словарь — J110): формат ванильных текстов, один язык на файл (gh:Barotrauma/BarotraumaShared/SharedSource/ContentManagement/ContentFile/TextFile.cs). -->
+<!-- Словарь: шард = «сервер кампании» (по имени — имя сервера из списка серверов); сохранение (не «сейв»); команда (ванильное crew); резервный состав, Отдел персонала (ванильные). Набор ключей = English.xml (тест TextsTests). -->
+<infotexts language="Russian" nowhitespace="false" translatedname="Русский">
+  <campaignshards.window.button>Серверы кампании</campaignshards.window.button>
+  <campaignshards.window.tooltip>Другие серверы этой кампании и переход на них</campaignshards.window.tooltip>
+  <campaignshards.window.title>Серверы кампании</campaignshards.window.title>
+  <campaignshards.window.campaign.none>На этом сервере нет общей кампании: нет мода или кампания не загружена.</campaignshards.window.campaign.none>
+  <campaignshards.window.campaign.player>Вы на сервере «[server]».</campaignshards.window.campaign.player>
+  <campaignshards.window.campaign.host>Ваш сервер: «[server]».</campaignshards.window.campaign.host>
+  <campaignshards.window.shards>Другие серверы кампании</campaignshards.window.shards>
+  <campaignshards.window.shard.n>Сервер кампании [shard]</campaignshards.window.shard.n>
+  <campaignshards.window.shard.players>игроки: [players]</campaignshards.window.shard.players>
+  <campaignshards.window.shard.count>игроков: [count]</campaignshards.window.shard.count>
+  <campaignshards.window.shard.empty>нет игроков</campaignshards.window.shard.empty>
+  <campaignshards.window.shard.pending>В конце раунда → [line]</campaignshards.window.shard.pending>
+  <campaignshards.window.shard.moving>Переход → [line]. Готовим персонажа, переподключение через несколько секунд…</campaignshards.window.shard.moving>
+  <campaignshards.window.shard.noroute>[line] — недоступен для вашего подключения</campaignshards.window.shard.noroute>
+  <campaignshards.window.shard.noroute.tip>Этот сервер ещё не сообщил адрес для вашего вида подключения (Steam или прямой IP). Обычно он появляется за минуту-две.</campaignshards.window.shard.noroute.tip>
+  <campaignshards.window.shards.note>Между раундами переход сразу, во время раунда — в его конце (на дружественном аванпосте можно уйти и сразу). Переподключение и вход в раунд — автоматически.</campaignshards.window.shards.note>
+  <campaignshards.window.shards.none>Других серверов этой кампании пока нет на связи. Они появятся здесь сами, обычно за 1–2 минуты. Новый сервер кампании появляется, когда команда разделяется на станции.</campaignshards.window.shards.none>
+  <campaignshards.window.shards.none.host>Других серверов этой кампании пока нет на связи. Поиск идёт сам: локальная сеть — каждые 30 с, список серверов Steam — каждые 2 мин. Сервер в другой сети без Steam: один раз введите ниже его ip:порт или SteamID64 — адрес запомнится.</campaignshards.window.shards.none.host>
+  <campaignshards.window.shards.nomod>На этом сервере нет мода CampaignShards.</campaignshards.window.shards.nomod>
+  <campaignshards.window.answer.self>Вы уже на этом сервере.</campaignshards.window.answer.self>
+  <campaignshards.window.answer.offline>«[shard]» сейчас не на связи с этим сервером. Попробуйте через минуту.</campaignshards.window.answer.offline>
+  <campaignshards.window.answer.noroute>«[shard]» недоступен для вашего подключения: сервер ещё не сообщил адрес для вашего вида подключения (Steam или прямой IP). Переход не начат, персонаж остаётся здесь. Попробуйте через минуту-две.</campaignshards.window.answer.noroute>
+  <campaignshards.window.answer.leavenow>«Уйти сейчас» можно только во время раунда, на дружественном аванпосте и живым своим персонажем.</campaignshards.window.answer.leavenow>
+  <campaignshards.window.answer.busy>Переход уже идёт — дождитесь переподключения.</campaignshards.window.answer.busy>
+  <campaignshards.window.answer.failed>Переход в «[shard]» не начался. Попробуйте ещё раз; если повторится — причина в логе сервера.</campaignshards.window.answer.failed>
+  <campaignshards.window.move>Перейти</campaignshards.window.move>
+  <campaignshards.window.cancel>Отменить</campaignshards.window.cancel>
+  <campaignshards.window.reserve>Боты — в резервный состав другой команды</campaignshards.window.reserve>
+  <campaignshards.window.reserve.move>В резерв</campaignshards.window.reserve.move>
+  <campaignshards.window.reserve.pending>[bot] → резервный состав «[shard]», в конце раунда</campaignshards.window.reserve.pending>
+  <campaignshards.window.reserve.note>Бот уходит при сохранении в конце раунда и попадает в резервный состав выбранной команды.</campaignshards.window.reserve.note>
+  <campaignshards.window.split>Разделение на станции</campaignshards.window.split>
+  <campaignshards.window.split.stay>Остаюсь на станции (быть вне подлодки при отплытии)</campaignshards.window.split.stay>
+  <campaignshards.window.split.choose>Выбрать</campaignshards.window.split.choose>
+  <campaignshards.window.split.chosen>Выбрана</campaignshards.window.split.chosen>
+  <campaignshards.window.split.state>Остаются: [stayers]. Подлодка оставшихся: [sub]. При отплытии остаются отмеченные, кто стоит вне подлодки; один из них станет владельцем нового сервера кампании. Отметка действует только до ближайшего отплытия.</campaignshards.window.split.state>
+  <campaignshards.window.split.nosubs>У кампании нет второй подлодки — купите её на станции, чтобы разделиться.</campaignshards.window.split.nosubs>
+  <campaignshards.window.teams>Другие команды на карте кампании</campaignshards.window.teams>
+  <campaignshards.window.teams.line>[shard] — [location]</campaignshards.window.teams.line>
+  <campaignshards.window.host>Для владельца сервера: связь серверов кампании</campaignshards.window.host>
+  <campaignshards.window.find>Найти серверы</campaignshards.window.find>
+  <campaignshards.window.searching>Поиск в списке серверов Steam…</campaignshards.window.searching>
+  <campaignshards.window.found>Найдено серверов этой кампании: [count]</campaignshards.window.found>
+  <campaignshards.window.connect>Связаться</campaignshards.window.connect>
+  <campaignshards.window.address>ip:порт или SteamID64 сервера кампании (для другой сети без списка серверов Steam)</campaignshards.window.address>
+  <campaignshards.window.link.title>Связаться с «[server]»?</campaignshards.window.link.title>
+  <campaignshards.window.link.text>Этот сервер свяжется с тем сервером той же кампании: дальше у них общий банк кампании, и игроки смогут переходить между ними.</campaignshards.window.link.text>
+  <campaignshards.window.address.bad.title>Это не адрес</campaignshards.window.address.bad.title>
+  <campaignshards.window.address.bad.text>«[address]» — не ip:порт и не SteamID64. Проверьте адрес и попробуйте снова.</campaignshards.window.address.bad.text>
+  <campaignshards.window.bank>Банк и журнал кампании</campaignshards.window.bank>
+  <campaignshards.window.verbose>Подробный лог клиента</campaignshards.window.verbose>
+  <campaignshards.window.logs>Логи и метрики</campaignshards.window.logs>
+  <campaignshards.window.recent>Последние сообщения мода</campaignshards.window.recent>
+  <campaignshards.transfer.move.title>Перейти в «[shard]»?</campaignshards.transfer.move.title>
+  <campaignshards.transfer.move.go>Перейти</campaignshards.transfer.move.go>
+  <campaignshards.transfer.move.now.text>Ваш персонаж перейдёт в «[shard]» сейчас — со всем, что на нём. Боты, которым вы отдали текущий приказ, пойдут с вами (приказы сбросятся). Игра сама переподключит вас и введёт в раунд.</campaignshards.transfer.move.now.text>
+  <campaignshards.transfer.move.round.text>Идёт раунд. «В конце раунда»: вы доиграете его здесь и перейдёте прямо перед сохранением — со всем, что будет на персонаже; затем игра сама переподключит вас к «[shard]» и введёт в раунд. Отменить можно в окне мода до конца раунда.</campaignshards.transfer.move.round.text>
+  <campaignshards.transfer.move.atend>В конце раунда</campaignshards.transfer.move.atend>
+  <campaignshards.transfer.move.leavenow>Уйти сейчас</campaignshards.transfer.move.leavenow>
+  <campaignshards.transfer.leavenow.text>«Уйти сейчас» (вы на дружественном аванпосте): вещи, подобранные в этом раунде, выпадут здесь и останутся на этом сервере; вещи, с которыми вы были при последнем сохранении, уйдут с вами. Раны, недуги, опыт и навыки — как есть сейчас. Боты, которым вы отдали текущий приказ, уйдут с вами по тому же правилу.</campaignshards.transfer.leavenow.text>
+  <campaignshards.transfer.reserve.title>Бота — в резервный состав другой команды?</campaignshards.transfer.reserve.title>
+  <campaignshards.transfer.reserve.text>На какой сервер кампании отправить [bot]? Бот уйдёт при сохранении в конце раунда — с вещами и ранами, что будут на нём, без приказов — и окажется в резервном составе той команды (Отдел персонала). Отменить можно в окне мода до конца раунда.</campaignshards.transfer.reserve.text>
+  <campaignshards.transfer.unreserve.title>Оставить [bot] в команде?</campaignshards.transfer.unreserve.title>
+  <campaignshards.transfer.unreserve.text>[bot] останется в вашей команде и не уйдёт в резервный состав «[shard]» в конце раунда.</campaignshards.transfer.unreserve.text>
+  <campaignshards.transfer.unreserve.go>Оставить бота</campaignshards.transfer.unreserve.go>
+  <campaignshards.transfer.cancel.title>Отменить переход в «[shard]»?</campaignshards.transfer.cancel.title>
+  <campaignshards.transfer.cancel.text>Ваш персонаж останется на этом сервере и не перейдёт в «[shard]» в конце раунда. Попросить снова можно в окне мода.</campaignshards.transfer.cancel.text>
+  <campaignshards.transfer.cancel.go>Отменить переход</campaignshards.transfer.cancel.go>
+  <campaignshards.transfer.refused.title>Перейти не удалось</campaignshards.transfer.refused.title>
+  <campaignshards.map.team>Команда: [shard]</campaignshards.map.team>
+  <campaignshards.split.stay.title>Остаться на станции?</campaignshards.split.stay.title>
+  <campaignshards.split.stay.text>Когда подлодка отплывёт, вы останетесь здесь, если будете вне неё, — с подлодкой «[sub]», на отдельном сервере той же кампании. Боты, которым вы отдали текущий приказ, останутся с вами (приказы сбросятся). Остаться?</campaignshards.split.stay.text>
+  <campaignshards.split.unstay.title>Уплыть с подлодкой?</campaignshards.split.unstay.title>
+  <campaignshards.split.unstay.text>Отметка «остаюсь» снимется: когда подлодка отплывёт, вы уплывёте с ней как обычно, даже если будете вне её.</campaignshards.split.unstay.text>
+  <campaignshards.split.stay.refused.title>Остаться нельзя</campaignshards.split.stay.refused.title>
+  <campaignshards.split.stay.refused.text>Остаться можно только у станции и только когда у кампании есть вторая подлодка. Отметка не поставлена.</campaignshards.split.stay.refused.text>
+  <campaignshards.split.sub.title>Оставить «[sub]» тем, кто остаётся?</campaignshards.split.sub.title>
+  <campaignshards.split.sub.text>Оставшимся на станции достанется подлодка «[sub]»; остальные уплывут на другой.</campaignshards.split.sub.text>
+  <campaignshards.split.host.title>Вы — владелец нового сервера кампании</campaignshards.split.host.title>
+  <campaignshards.split.host.text>Ваша команда теперь играет на отдельном сервере кампании. Её сохранение «[save]» уже среди ваших сохранений мультиплеера. Нажмите «[hostserver]», в лобби выберите «[campaign]» → «[loadcampaign]» → «[save]» — остальные подключатся к вам.</campaignshards.split.host.text>
+  <campaignshards.split.follow.title>Ваша команда отделилась</campaignshards.split.follow.title>
+  <campaignshards.split.follow.text>Ваша команда теперь играет на отдельном сервере кампании у игрока [host] (сохранение «[save]»). Подключитесь, когда [host] создаст сервер.</campaignshards.split.follow.text>
+  <campaignshards.split.follow.connect>Подключиться</campaignshards.split.follow.connect>
+  <campaignshards.storage.lost.title>Взяла другая команда</campaignshards.storage.lost.title>
+  <campaignshards.storage.lost.text>[item] из общего хранилища аванпоста мгновением раньше взяла другая команда — у вас этой вещи больше нет.</campaignshards.storage.lost.text>
+  <campaignshards.clock.title>Часы Windows не сверяются</campaignshards.clock.title>
+  <campaignshards.clock.text>На этом компьютере выключена синхронизация времени через интернет. Общие хранилища аванпоста сравнивают часы разных компьютеров: если часы уйдут больше чем на минуту, вещь может раздвоиться или пропасть. Включите: Параметры → Время и язык → Дата и время → «Установить время автоматически», затем «Синхронизировать».</campaignshards.clock.text>
+  <campaignshards.arrival.title>Ваш персонаж на другом сервере кампании</campaignshards.arrival.title>
+  <campaignshards.arrival.item>[name] («[shard]»)</campaignshards.arrival.item>
+  <campaignshards.arrival.bring.text>Ваши персонажи на других серверах этой кампании: [list]. Перенести одного сюда или играть новым? Выбранный придёт при ближайшем сохранении своего сервера (сразу, если там нет раунда) и заменит нового персонажа, если игра успеет его дать.</campaignshards.arrival.bring.text>
+  <campaignshards.arrival.bring>Перенести: [name] («[shard]»)</campaignshards.arrival.bring>
+  <campaignshards.arrival.new>Новый персонаж</campaignshards.arrival.new>
+  <campaignshards.arrival.keep.text>Здесь вы играете новым персонажем [local], а на других серверах кампании у вас: [list]. Остаться [local] или перенести одного сюда? Выбранный придёт при ближайшем сохранении своего сервера (сразу, если там нет раунда) со своим опытом и навыками; [local] будет удалён, его вещи перейдут пришедшему.</campaignshards.arrival.keep.text>
+  <campaignshards.arrival.keep>Остаться: [local]</campaignshards.arrival.keep>
+  <campaignshards.arrival.swap.text>Здесь у вас [local], на других серверах кампании — [list]. На одном сервере у игрока один персонаж. Играть [local] или поменяться: [local] уйдёт на выбранный сервер при здешнем сохранении, а тот персонаж придёт сюда при сохранении своего сервера.</campaignshards.arrival.swap.text>
+  <campaignshards.arrival.local>Играть: [local]</campaignshards.arrival.local>
+  <campaignshards.arrival.swap>Поменяться на [name] («[shard]»)</campaignshards.arrival.swap>
+  <campaignshards.arrival.byaddress>Вы вошли без аккаунта Steam: персонажи найдены по адресу подключения, а с одного адреса могут играть разные люди. Берите только своего.</campaignshards.arrival.byaddress>
+  <campaignshards.arrival.error.busy>Не вышло: персонажа с «[shard]» уже забирает другой сервер. Выберите снова.</campaignshards.arrival.error.busy>
+  <campaignshards.arrival.error.gone>Не вышло: на «[shard]» этого персонажа уже нет (погиб, ушёл или его игрок зашёл туда). Выберите снова.</campaignshards.arrival.error.gone>
+  <campaignshards.arrival.error.failed>Не вышло: «[shard]» не смог отдать персонажа (причина — в логе того сервера). Выберите снова.</campaignshards.arrival.error.failed>
+  <campaignshards.arrival.error.left>Не вышло: здешний персонаж не смог уйти на «[shard]» (причина — в логе этого сервера). Выберите снова.</campaignshards.arrival.error.left>
+  <campaignshards.arrival.error.lost>Не вышло: перенос с «[shard]» сорвался, персонаж остался там. Выберите снова.</campaignshards.arrival.error.lost>
+  <campaignshards.terminal.on>[терминал включён]</campaignshards.terminal.on>
+  <campaignshards.terminal.off>[терминал выключен]</campaignshards.terminal.off>
+  <campaignshards.terminal.notsent>[терминал выключен: не отправлено]</campaignshards.terminal.notsent>
+</infotexts>

@@ -1,0 +1,61 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Терминал дальней связи (этап 5; CLAUDE.md SV1-SV9; ИЗМЕНЕНИЯ J48): ванильный терминал (signalitems.xml, identifier="terminal")
+     и ванильный WifiComponent в одном предмете, на ванильных ассетах. Частота = канал WifiComponent (0...10000): в окне предмета
+     или входом set_channel. Внутри шарда строка идёт ванильным WifiComponent; терминалам той же частоты в других шардах — через
+     журнал координатора (мод, TerminalAgent). Получают как ванильный терминал: магазин аванпоста или фабрикатор.
+     J72 (SV16): рецепт — ванильный терминал + FPGA + dementonite («сигнал сквозь воду и породы Европы»); питания нет;
+     вкл/выкл — ванильный CustomInterface (входы toggle и set_state меняют его сохраняемое IsEnabled, CustomInterface.cs:476),
+     без своих элементов и окна; строки — в ванильные гарнитуры экипажа: WifiComponent LinkToChat (WifiComponent.cs:283). -->
+<Items>
+  <Item name="Long-Range Communication Terminal" identifier="longrangeterminal" category="Electrical" Tags="smallitem,logic" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" GrabWhenSelected="true"
+        description="A terminal joined to a dementonite transmitter. Lines typed into it reach every long-range terminal on the same channel: in range on this side, and at the other places your crew holds; incoming lines also reach crew headsets on that channel. While both crews have one switched on, each sees the other on the campaign map. Inputs toggle and set_state switch it off and on.">
+    <Sprite texture="Content/Items/Electricity/signalcomp.png" depth="0.8" sourcerect="0,368,144,128" origin="0.5,0.3" canflipx="false" />
+    <Price baseprice="600" minleveldifficulty="10">
+      <Price storeidentifier="merchantoutpost" />
+      <Price storeidentifier="merchantcity" multiplier="0.9" />
+      <Price storeidentifier="merchantresearch" multiplier="1.25" />
+      <Price storeidentifier="merchantmilitary" />
+      <Price storeidentifier="merchantmine" />
+      <Price storeidentifier="merchantengineering" multiplier="0.9" />
+    </Price>
+    <PreferredContainer primary="reactorcab,outpostreactorcab" secondary="engcab" />
+    <Deconstruct time="10">
+      <Item identifier="fpgacircuit" />
+      <Item identifier="plastic" />
+      <Item identifier="copper" />
+      <Item identifier="tin" />
+      <Item identifier="silicon" />
+      <Item identifier="dementonite" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40">
+      <RequiredSkill identifier="electrical" level="50" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="dementonite" />
+      <RequiredItem identifier="tin" />
+      <RequiredItem identifier="silicon" />
+    </Fabricate>
+    <Body width="120" height="75" density="20" />
+    <Terminal canbeselected="true" msg="ItemMsgInteractSelect" AllowInGameEditing="false">
+      <GuiFrame relativesize="0.35,0.35" anchor="Center" style="ItemUI" />
+    </Terminal>
+    <WifiComponent canbeselected="false" LinkToChat="true" MinChatMessageInterval="0.0" DiscardDuplicateChatMessages="false" />
+    <!-- Только хранитель «вкл/выкл»: ванильные входы toggle/set_state, IsEnabled сохраняется в сейве; элементов нет, окна нет. -->
+    <CustomInterface canbeselected="false" isenabled="true">
+      <GuiFrame relativesize="0.1,0.1" anchor="Center" style="ItemUI" />
+    </CustomInterface>
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true" attachedbydefault="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem identifier="screwdriver" type="Equipped" />
+      <input name="signal_in" displayname="connection.signalin" />
+      <output name="signal_out" displayname="connection.signalout" />
+      <input name="set_channel" displayname="connection.setchannel" />
+      <input name="toggle" displayname="connection.togglestate" />
+      <input name="set_state" displayname="connection.setstate" />
+      <input name="set_text_color" displayname="connection.settextcolor" />
+      <input name="clear_text" displayname="connection.cleartext" />
+    </ConnectionPanel>
+  </Item>
+</Items>

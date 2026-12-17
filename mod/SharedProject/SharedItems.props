@@ -1,0 +1,37 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- По шаблону BaseBaroPlugin (SharedProject/SharedItems.props); версия пакетов закреплена вместо "*", HarmonyX не подключён (EN15: хуки без Harmony). -->
+<Project>
+  <ItemGroup Condition="'$(UsePublicizedAssemblies)' != 'true'">
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla" GeneratePathProperty="true" Version="$(BarotraumaRefVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="$(BarotraumaRefVersion)" />
+    <ProjectReference Include="..\ContentPackageBuilder\ContentPackageBuilder.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="..\References.props" />
+  <PropertyGroup>
+    <BarotraumaPackageAssembly>$(PkgBarotrauma_ReferenceAssemblies_Vanilla)</BarotraumaPackageAssembly>
+  </PropertyGroup>
+  <!-- Метаданные, без которых загрузчик не грузит плагин (gh:Barotrauma/BarotraumaShared/SharedSource/Plugins/Loader/PluginLoader.cs:406) -->
+  <Target Name="ReadGameVersion" AfterTargets="ResolveReferences" BeforeTargets="GenerateAssemblyInfo">
+    <GetAssemblyIdentity AssemblyFiles="$(BarotraumaPackageAssembly)\assemblies\Windows\Barotrauma.dll">
+      <Output TaskParameter="Assemblies" ItemName="GameAssemblyIdentity" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <GameVersion>@(GameAssemblyIdentity->'%(Version)')</GameVersion>
+    </PropertyGroup>
+    <Message Importance="High" Text="Detected Barotrauma version: $(GameVersion)" />
+    <ItemGroup Label="BarotraumaMetadata">
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>RepositoryUrl</_Parameter1>
+        <_Parameter2>$(RepositoryURL)</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>GameVersion</_Parameter1>
+        <_Parameter2>$(GameVersion)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+</Project>

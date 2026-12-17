@@ -1,0 +1,402 @@
+<!doctype html>
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Кривые испытаний CampaignShards (J50, docs/испытания.md): метрики *.metrics.tsv и лог событий *.events.log одного или
+     нескольких шардов и клиентов — на общей оси времени, события — метками. Без сети и без библиотек: свой canvas.
+     Открыть файлы — кнопкой или перетащить в окно; ShardLauncher после прогона кладёт копию с уже встроенными данными
+     (<work>\logs\curves.html). -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кривые шардов</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e3e2dd; --grid: #efeee9;
+  --accent: #2f6fdf; --warn: #d9822b; --err: #d6453d; --info: #9a9a93; --dbg: #c4c4bd; --sel: rgba(47,111,223,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #9b9a94; --line: #34332f; --grid: #2a2a27;
+    --accent: #6c9cff; --warn: #f0a04b; --err: #ff6b62; --info: #77766f; --dbg: #4a4a45; --sel: rgba(108,156,255,.16);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.4 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+button, label.btn { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover, label.btn:hover { border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
+#range { color: var(--muted); font-variant-numeric: tabular-nums; }
+main { display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: calc(100vh - 50px); }
+aside { border-right: 1px solid var(--line); padding: 12px; overflow: auto; max-height: calc(100vh - 50px); position: sticky; top: 50px; background: var(--panel); }
+aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+aside input[type=search] { width: 100%; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.group { margin: 8px 0 2px; color: var(--muted); font-size: 12px; }
+.m { display: flex; gap: 6px; align-items: center; padding: 1px 0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m input { margin: 0; }
+#charts { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 6px; }
+.chart .head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.chart .title { font-weight: 600; }
+.chart .legend { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--muted); font-size: 12px; }
+.chart .legend span::before { content: ""; display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; background: var(--c); }
+.chart canvas { width: 100%; height: 150px; display: block; cursor: crosshair; }
+#tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.15); display: none; z-index: 10; max-width: 460px; }
+#tip .t { color: var(--muted); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+#tip .ev { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+td, th { text-align: left; padding: 2px 6px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+td.f { font-family: ui-monospace, Consolas, monospace; color: var(--muted); word-break: break-all; }
+tr.WRN td.l { color: var(--warn); } tr.ERR td.l { color: var(--err); font-weight: 600; } tr.DBG { color: var(--muted); }
+tr:hover { background: var(--sel); cursor: pointer; }
+#events { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; max-height: 360px; overflow: auto; }
+#empty { padding: 40px; color: var(--muted); max-width: 640px; }
+.drop { outline: 2px dashed var(--accent); outline-offset: -8px; }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; } aside { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Кривые шардов</h1>
+  <label class="btn">Открыть файлы…<input id="files" type="file" multiple accept=".tsv,.log" hidden></label>
+  <button id="reset" title="Двойной щелчок по графику — то же">Весь прогон</button>
+  <span id="range"></span>
+  <div class="chips" id="sources"></div>
+</header>
+<main>
+  <aside>
+    <input id="q" type="search" placeholder="Найти метрику…">
+    <h2>События на графиках</h2>
+    <div id="levels"></div>
+    <div id="subs"></div>
+    <h2>Метрики</h2>
+    <div id="metrics"></div>
+  </aside>
+  <section id="charts">
+    <div id="empty">
+      <p><b>Нет данных.</b> Откройте <code>*.metrics.tsv</code> и <code>*.events.log</code> одного или нескольких шардов
+      (кнопка вверху или перетащить в окно). Где лежат: <code>&lt;папка игры&gt;\ServerLogs\CampaignShards\</code>,
+      в самопроверках — <code>&lt;work&gt;\logs\tm\</code>; там же после прогона — <code>curves.html</code> с уже встроенными данными.</p>
+      <p>Выделить участок мышью — приблизить; двойной щелчок — весь прогон; щелчок по строке события — показать его время.</p>
+    </div>
+  </section>
+</main>
+<div id="tip"></div>
+<!--EMBED-->
+<script>
+"use strict";
+// Метрики, которые открыты сразу, если есть в данных (порядок — порядок графиков).
+const PRESET = ["tick.rate", "tick.step_ms.max", "tick.gap_ms.max", "mod.ms_s", "tm.cost_us_s", "players", "hb.age_s", "hb.gap_s.max", "hb.rtt_ms",
+  "bus.lat_ms.max", "bus.rx_msgs_s", "bus.tx_bytes_s", "ledger.applied", "ledger.lag", "ledger.behind", "bank.total", "bank.quota_of", "bank.balance",
+  "term.inbox", "term.wait_ms.max", "transfer.active", "transfer.commit_ms.max", "mem.working_mb", "cpu.pct", "fps"];
+const PALETTE = ["#2f6fdf", "#d9822b", "#2a9d6f", "#c2417a", "#7a5cd6", "#8f7a2a", "#1f9bb3", "#d6453d"];
+const LEVELS = ["DBG", "INF", "WRN", "ERR"];
+
+const state = {
+  series: new Map(),   // base -> Map(key -> {source,label,t:[],v:[]})
+  events: [],          // {t, source, lvl, shard, node, sub, ev, fields}
+  sources: new Set(),
+  on: new Set(), shownLevels: new Set(["INF", "WRN", "ERR"]), hiddenSubs: new Set(["log"]),
+  t0: Infinity, t1: -Infinity, x0: 0, x1: 0, cursor: null,
+};
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+function sourceOf(file) {
+  // shard1.metrics.3.tsv -> shard1; client.events.log -> client
+  const base = file.replace(/^.*[\\/]/, "");
+  return base.replace(/\.(metrics|events)(\.\d+)?\.(tsv|log)$/i, "");
+}
+function baseOf(metric) { const i = metric.indexOf("{"); return i < 0 ? [metric, ""] : [metric.slice(0, i), metric.slice(i + 1, -1)]; }
+
+function addMetrics(source, text) {
+  for (const line of text.split("\n")) {
+    if (!line || line.startsWith("time\t")) continue;
+    const a = line.split("\t");
+    if (a.length < 3) continue;
+    const t = Date.parse(a[0]), v = +a[2];
+    if (!isFinite(t) || !isFinite(v)) continue;
+    const [base, label] = baseOf(a[1]);
+    let group = state.series.get(base);
+    if (!group) state.series.set(base, group = new Map());
+    const key = source + "\t" + label;
+    let s = group.get(key);
+    if (!s) group.set(key, s = { source, label, t: [], v: [] });
+    s.t.push(t); s.v.push(v);
+    if (t < state.t0) state.t0 = t;
+    if (t > state.t1) state.t1 = t;
+  }
+}
+function addEvents(source, text) {
+  for (const line of text.split("\n")) {
+    const a = line.split("\t");
+    if (a.length < 6) continue;
+    const t = Date.parse(a[0]);
+    if (!isFinite(t) || !LEVELS.includes(a[1])) continue;
+    state.events.push({ t, source, lvl: a[1], shard: a[2], node: a[3], sub: a[4], ev: a[5], fields: unescapeFields(a.slice(6).join("\t")) });
+    if (t < state.t0) state.t0 = t;
+    if (t > state.t1) state.t1 = t;
+  }
+}
+// Экранирование строки лога (EventLine): \\ \" \t \n \r — по одному слева направо, иначе «\\t» в пути стал бы табуляцией.
+function unescapeFields(s) { return s.replace(/\\(.)/g, (_, c) => ({ t: "  ", n: " ⏎ ", r: "" }[c] ?? c)); }
+
+function load(files) {
+  // files: [{name, text}]; ротированные части склеиваются: точки сортируются по времени.
+  for (const f of files) {
+    const src = sourceOf(f.name);
+    state.sources.add(src);
+    if (/\.events(\.\d+)?\.log$/i.test(f.name)) addEvents(src, f.text);
+    else addMetrics(src, f.text);
+  }
+  for (const group of state.series.values()) for (const s of group.values()) sortSeries(s);
+  state.events.sort((a, b) => a.t - b.t);
+  if (state.on.size === 0) for (const m of PRESET) if (state.series.has(m)) state.on.add(m);
+  state.x0 = state.t0; state.x1 = state.t1 > state.t0 ? state.t1 : state.t0 + 1000;
+  buildSidebar(); render();
+}
+function sortSeries(s) {
+  for (let i = 1; i < s.t.length; i++) if (s.t[i] < s.t[i - 1]) {
+    const idx = s.t.map((_, k) => k).sort((a, b) => s.t[a] - s.t[b]);
+    s.t = idx.map(k => s.t[k]); s.v = idx.map(k => s.v[k]); break;
+  }
+  // Разрыв линии — дыра больше трёх шагов выборки (не меньше 10 с): процесс стоял или метрики не было.
+  const d = []; for (let i = 1; i < s.t.length; i++) d.push(s.t[i] - s.t[i - 1]);
+  d.sort((a, b) => a - b);
+  s.gap = Math.max(10000, 3 * (d.length ? d[d.length >> 1] : 1000));
+}
+
+function buildSidebar() {
+  $("sources").innerHTML = [...state.sources].sort().map(s => `<span class="chip">${esc(s)}</span>`).join("");
+  $("levels").innerHTML = LEVELS.map(l => `<label class="m"><input type="checkbox" data-lvl="${l}" ${state.shownLevels.has(l) ? "checked" : ""}> ${l}</label>`).join("");
+  const subs = [...new Set(state.events.map(e => e.sub))].sort();
+  $("subs").innerHTML = subs.length ? `<div class="group">подсистемы</div>` + subs.map(s =>
+    `<label class="m"><input type="checkbox" data-sub="${esc(s)}" ${state.hiddenSubs.has(s) ? "" : "checked"}> ${esc(s)}</label>`).join("") : "";
+  const q = $("q").value.trim().toLowerCase();
+  const names = [...state.series.keys()].filter(n => !q || n.toLowerCase().includes(q)).sort();
+  let html = "", prev = "";
+  for (const n of names) {
+    const g = n.split(".")[0];
+    if (g !== prev) { html += `<div class="group">${esc(g)}</div>`; prev = g; }
+    html += `<label class="m" title="${esc(n)}"><input type="checkbox" data-m="${esc(n)}" ${state.on.has(n) ? "checked" : ""}> ${esc(n)}</label>`;
+  }
+  $("metrics").innerHTML = html;
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function fmtTime(t, withDate) {
+  const d = new Date(t), p = (n, w = 2) => String(n).padStart(w, "0");
+  const hms = `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`;
+  return withDate ? `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${hms}.${p(d.getUTCMilliseconds(), 3)} UTC` : hms;
+}
+function fmtVal(v) {
+  const a = Math.abs(v);
+  if (a >= 1e9) return (v / 1e9).toFixed(2) + "G";
+  if (a >= 1e6) return (v / 1e6).toFixed(2) + "M";
+  if (a >= 1e4) return (v / 1e3).toFixed(1) + "k";
+  if (a >= 100 || v === Math.round(v)) return String(Math.round(v * 10) / 10);
+  return v.toPrecision(3).replace(/\.?0+$/, "");
+}
+function niceTicks(lo, hi, n) {
+  const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 5, 10].map(k => k * mag).find(s => s >= step0);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+function timeTicks(x0, x1, n) {
+  const steps = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 21600].map(s => s * 1000);
+  const step = steps.find(s => (x1 - x0) / s <= n) || 86400000;
+  const out = [];
+  for (let t = Math.ceil(x0 / step) * step; t <= x1; t += step) out.push(t);
+  return out;
+}
+
+function visibleEvents() {
+  return state.events.filter(e => state.shownLevels.has(e.lvl) && !state.hiddenSubs.has(e.sub) && e.t >= state.x0 && e.t <= state.x1);
+}
+
+function render() {
+  const charts = $("charts");
+  const hasData = state.series.size > 0 || state.events.length > 0;
+  $("empty").style.display = hasData ? "none" : "";
+  for (const el of [...charts.querySelectorAll(".chart, #events")]) el.remove();
+  if (!hasData) return;
+  $("range").textContent = `${fmtTime(state.x0, true)} — ${fmtTime(state.x1)}  (${((state.x1 - state.x0) / 1000).toFixed(0)} с)`;
+  for (const base of PRESET.filter(m => state.on.has(m)).concat([...state.on].filter(m => !PRESET.includes(m)).sort())) {
+    const group = state.series.get(base);
+    if (!group) continue;
+    const div = document.createElement("div");
+    div.className = "chart";
+    const series = [...group.values()].sort((a, b) => (a.source + a.label).localeCompare(b.source + b.label));
+    series.forEach((s, i) => s.color = PALETTE[i % PALETTE.length]);
+    div.innerHTML = `<div class="head"><span class="title">${esc(base)}</span><span class="legend">${series.map(s =>
+      `<span style="--c:${s.color}">${esc(s.source)}${s.label ? " · " + esc(s.label) : ""}</span>`).join("")}</span></div><canvas></canvas>`;
+    charts.appendChild(div);
+    const canvas = div.querySelector("canvas");
+    canvas._series = series;
+    drawChart(canvas);
+    hookCanvas(canvas);
+  }
+  renderEvents();
+}
+
+function drawChart(canvas) {
+  const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const L = 52, R = 8, T = 6, B = 18, pw = W - L - R, ph = H - T - B;
+  const { x0, x1 } = state;
+  const X = t => L + (t - x0) / (x1 - x0) * pw;
+  let lo = Infinity, hi = -Infinity;
+  for (const s of canvas._series) for (let i = 0; i < s.t.length; i++) if (s.t[i] >= x0 && s.t[i] <= x1) { lo = Math.min(lo, s.v[i]); hi = Math.max(hi, s.v[i]); }
+  if (!isFinite(lo)) { lo = 0; hi = 1; }
+  if (lo > 0 && lo < hi * 0.5) lo = 0;            // от нуля, если разброс большой — честнее читается
+  if (hi === lo) { if (lo >= 0) { hi = lo + (lo || 1); lo = 0; } else { hi = 0; lo *= 2; } }
+  const pad = (hi - lo) * 0.06; hi += pad; if (lo !== 0) lo -= pad;
+  const Y = v => T + ph - (v - lo) / (hi - lo) * ph;
+  canvas._geo = { L, R, T, B, pw, ph, X, Y, lo, hi };
+
+  ctx.font = "11px system-ui, Segoe UI, sans-serif";
+  ctx.fillStyle = css("--muted"); ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1;
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (const v of niceTicks(lo, hi, 4)) {
+    const y = Math.round(Y(v)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - R, y); ctx.stroke();
+    ctx.fillText(fmtVal(v), L - 6, y);
+  }
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (const t of timeTicks(x0, x1, Math.max(2, Math.floor(pw / 90)))) {
+    const x = Math.round(X(t)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke();
+    ctx.fillText(fmtTime(t), x, T + ph + 4);
+  }
+  // События — вертикальные метки под линиями.
+  const colors = { DBG: css("--dbg"), INF: css("--info"), WRN: css("--warn"), ERR: css("--err") };
+  for (const e of visibleEvents()) {
+    const x = Math.round(X(e.t)) + 0.5;
+    ctx.strokeStyle = colors[e.lvl]; ctx.globalAlpha = e.lvl === "INF" || e.lvl === "DBG" ? 0.5 : 0.85;
+    ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // Линии: на пиксель — не больше пары точек (мин/макс), чтобы часы данных рисовались быстро.
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  for (const s of canvas._series) {
+    ctx.strokeStyle = s.color; ctx.lineWidth = 1.5; ctx.beginPath();
+    let first = true, col = -1, cmin = 0, cmax = 0, last = null;
+    const i0 = Math.max(0, lowerBound(s.t, x0) - 1), i1 = Math.min(s.t.length, lowerBound(s.t, x1) + 1);
+    const flush = () => { if (col < 0) return; ctx.lineTo(col, Y(cmin)); if (cmax !== cmin) ctx.lineTo(col, Y(cmax)); };
+    for (let i = i0; i < i1; i++) {
+      const x = Math.round(X(s.t[i])), v = s.v[i];
+      const gap = i > i0 && s.t[i] - s.t[i - 1] > s.gap;
+      if (first || gap) { flush(); col = -1; ctx.moveTo(x, Y(v)); first = false; last = x; continue; }
+      if (x === col) { cmin = Math.min(cmin, v); cmax = Math.max(cmax, v); continue; }
+      flush(); col = x; cmin = cmax = v;
+    }
+    flush(); ctx.stroke();
+    if (i1 - i0 === 1) { ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(X(s.t[i0]), Y(s.v[i0]), 2.5, 0, 7); ctx.fill(); }
+  }
+  ctx.restore();
+  if (state.cursor != null && state.cursor >= x0 && state.cursor <= x1) {
+    const x = Math.round(X(state.cursor)) + 0.5;
+    ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); ctx.setLineDash([]);
+  }
+  if (canvas._drag) {
+    const a = Math.min(canvas._drag.a, canvas._drag.b), b = Math.max(canvas._drag.a, canvas._drag.b);
+    ctx.fillStyle = css("--sel"); ctx.fillRect(a, T, b - a, ph);
+  }
+}
+function lowerBound(arr, x) { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] < x) lo = m + 1; else hi = m; } return lo; }
+
+function valueAt(s, t) {
+  const i = lowerBound(s.t, t);
+  const cands = [i - 1, i].filter(k => k >= 0 && k < s.t.length);
+  if (!cands.length) return null;
+  const k = cands.reduce((a, b) => Math.abs(s.t[a] - t) <= Math.abs(s.t[b] - t) ? a : b);
+  return Math.abs(s.t[k] - t) <= s.gap / 2 ? s.v[k] : null;
+}
+
+function hookCanvas(canvas) {
+  const tOf = ev => { const g = canvas._geo, r = canvas.getBoundingClientRect(); return state.x0 + (ev.clientX - r.left - g.L) / g.pw * (state.x1 - state.x0); };
+  canvas.addEventListener("mousedown", ev => { const r = canvas.getBoundingClientRect(); canvas._drag = { a: ev.clientX - r.left, b: ev.clientX - r.left }; });
+  canvas.addEventListener("mousemove", ev => {
+    const r = canvas.getBoundingClientRect();
+    if (canvas._drag) { canvas._drag.b = ev.clientX - r.left; drawChart(canvas); }
+    showTip(canvas, ev, tOf(ev));
+  });
+  canvas.addEventListener("mouseleave", () => { $("tip").style.display = "none"; });
+  canvas.addEventListener("mouseup", ev => {
+    const d = canvas._drag; canvas._drag = null;
+    if (d && Math.abs(d.b - d.a) > 6) {
+      const g = canvas._geo, span = state.x1 - state.x0;
+      const a = state.x0 + (Math.min(d.a, d.b) - g.L) / g.pw * span, b = state.x0 + (Math.max(d.a, d.b) - g.L) / g.pw * span;
+      state.x0 = Math.max(state.t0, a); state.x1 = Math.min(state.t1, b);
+      if (state.x1 - state.x0 < 500) state.x1 = state.x0 + 500;
+      render();
+    } else { drawChart(canvas); }
+  });
+  canvas.addEventListener("dblclick", resetRange);
+}
+function showTip(canvas, ev, t) {
+  const tip = $("tip"), g = canvas._geo, pxPerMs = g.pw / (state.x1 - state.x0);
+  let html = `<div class="t">${fmtTime(t, true)}</div>`;
+  for (const s of canvas._series) {
+    const v = valueAt(s, t);
+    if (v != null) html += `<div><span style="color:${s.color}">■</span> ${esc(s.source)}${s.label ? " · " + esc(s.label) : ""}: <b>${fmtVal(v)}</b></div>`;
+  }
+  const near = visibleEvents().filter(e => Math.abs(e.t - t) * pxPerMs <= 4).slice(0, 6);
+  for (const e of near) html += `<div class="ev"><b>${e.lvl}</b> ${esc(e.source)} ${esc(e.sub)} <b>${esc(e.ev)}</b><br><span style="color:var(--muted)">${esc(e.fields.slice(0, 300))}</span></div>`;
+  tip.innerHTML = html; tip.style.display = "block";
+  const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px";
+}
+
+function renderEvents() {
+  const list = visibleEvents();
+  const div = document.createElement("div");
+  div.id = "events";
+  const shown = list.slice(0, 2000);
+  div.innerHTML = `<div class="head"><b>События</b> <span style="color:var(--muted)">${list.length} в окне${list.length > shown.length ? ", показаны первые " + shown.length : ""}
+    — уровни и подсистемы слева; щелчок по строке — метка времени на графиках</span></div>
+    <table><thead><tr><th>время UTC</th><th>откуда</th><th>ур.</th><th>подсистема</th><th>событие</th><th>поля</th></tr></thead><tbody>${shown.map((e, i) =>
+      `<tr class="${e.lvl}" data-i="${i}"><td>${fmtTime(e.t, true).slice(11, 23)}</td><td>${esc(e.source)}${e.node !== "-" ? " " + esc(e.node) : ""}</td><td class="l">${e.lvl}</td><td>${esc(e.sub)}</td><td>${esc(e.ev)}</td><td class="f">${esc(e.fields)}</td></tr>`).join("")}</tbody></table>`;
+  div.addEventListener("click", ev => {
+    const tr = ev.target.closest("tr[data-i]");
+    if (!tr) return;
+    state.cursor = shown[+tr.dataset.i].t;
+    for (const c of document.querySelectorAll(".chart canvas")) drawChart(c);
+  });
+  $("charts").appendChild(div);
+}
+function resetRange() { state.x0 = state.t0; state.x1 = state.t1 > state.t0 ? state.t1 : state.t0 + 1000; render(); }
+
+$("reset").onclick = resetRange;
+$("q").oninput = buildSidebar;
+document.querySelector("aside").addEventListener("change", ev => {
+  const el = ev.target;
+  if (el.dataset.m) { el.checked ? state.on.add(el.dataset.m) : state.on.delete(el.dataset.m); }
+  if (el.dataset.lvl) { el.checked ? state.shownLevels.add(el.dataset.lvl) : state.shownLevels.delete(el.dataset.lvl); }
+  if (el.dataset.sub) { el.checked ? state.hiddenSubs.delete(el.dataset.sub) : state.hiddenSubs.add(el.dataset.sub); }
+  render();
+});
+async function readFiles(list) { load(await Promise.all([...list].map(async f => ({ name: f.name, text: await f.text() })))); }
+$("files").onchange = ev => readFiles(ev.target.files);
+document.addEventListener("dragover", ev => { ev.preventDefault(); document.body.classList.add("drop"); });
+document.addEventListener("dragleave", () => document.body.classList.remove("drop"));
+document.addEventListener("drop", ev => { ev.preventDefault(); document.body.classList.remove("drop"); readFiles(ev.dataTransfer.files); });
+let resizeTimer;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { for (const c of document.querySelectorAll(".chart canvas")) drawChart(c); }, 100); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+
+// Встроенные данные (ShardLauncher): теги script type=text/plain, class embedded, data-name = имя файла (закрывающий тег здесь писать нельзя — закроет этот скрипт).
+const embedded = [...document.querySelectorAll("script.embedded")].map(s => ({ name: s.dataset.name, text: s.textContent.replace(/<\\\/script/gi, "</script") }));
+if (embedded.length) load(embedded);
+</script>
+</body>
+</html>

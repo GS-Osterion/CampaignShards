@@ -1,0 +1,7 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<ContentPackage name="%ModName%" modversion="%ModVersion%">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <Item file="%ModDir%/Items/longrangeterminal.xml" />
+  <Text file="%ModDir%/Texts/English.xml" />
+  <Text file="%ModDir%/Texts/Russian.xml" />
+</ContentPackage>

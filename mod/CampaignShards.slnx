@@ -1,0 +1,12 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<Solution>
+  <Project Path="ContentPackageBuilder/ContentPackageBuilder.csproj" />
+  <Project Path="ServerProject/WindowsServer.csproj" />
+  <Project Path="ClientProject/WindowsClient.csproj" />
+  <Project Path="ServerProject/LinuxServer.csproj" />
+  <Project Path="ClientProject/LinuxClient.csproj" />
+  <Project Path="ServerProject/MacServer.csproj" />
+  <Project Path="ClientProject/MacClient.csproj" />
+  <Project Path="Tests/CampaignShards.Tests/CampaignShards.Tests.csproj" />
+  <Project Path="tools/ShardLauncher/ShardLauncher.csproj" />
+</Solution>

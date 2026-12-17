@@ -1,0 +1,16 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- По шаблону FakeFishGames/BaseBaroPlugin (BuildData.props). ModName — только латиница без пробелов (требование шаблона). -->
+<Project>
+  <PropertyGroup>
+    <ModName>CampaignShards</ModName>
+    <ModVersion>0.8.5</ModVersion>
+    <Version>$(ModVersion)</Version>
+    <Authors>Claude (Anthropic) по постановке Lenin40k</Authors>
+    <RepositoryURL></RepositoryURL>
+    <!-- Официальные ссылочные сборки FakeFish (NuGet). Берётся та же, что игра (1.15.38.1, J95), иначе ближайшая не новее; новее игры брать нельзя (CLAUDE.md EN54а–EN54в). -->
+    <BarotraumaRefVersion>1.15.38.1</BarotraumaRefVersion>
+    <UsePublicizedAssemblies>false</UsePublicizedAssemblies>
+    <ModDeployDir>$(MSBuildThisFileDirectory)bin\LocalMods</ModDeployDir>
+  </PropertyGroup>
+  <Import Project="UserBuildData.props" Condition="Exists('$(MSBuildThisFileDirectory)UserBuildData.props')" />
+</Project>

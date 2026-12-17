@@ -1,0 +1,7 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<Project>
+  <ItemGroup>
+    <!-- из шаблона BaseBaroPlugin: "Remove when we upgrade to NET 10" -->
+    <PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
+  </ItemGroup>
+</Project>

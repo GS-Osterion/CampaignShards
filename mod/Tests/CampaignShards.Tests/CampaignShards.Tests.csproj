@@ -1,0 +1,32 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Тесты ядра координатора и телеметрии без игры: файлы SharedSource/Coordinator и Telemetry компилируются сюда напрямую, сборки Barotrauma не нужны. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\SharedProject\SharedSource\Coordinator\*.cs" Link="Coordinator\%(Filename)%(Extension)" />
+    <Compile Include="..\..\SharedProject\SharedSource\Telemetry\*.cs" Link="Telemetry\%(Filename)%(Extension)" />
+    <Compile Include="..\..\tools\ShardLauncher\DemoPermissions.cs" Link="Tools\DemoPermissions.cs" />
+    <Compile Include="..\..\SharedProject\SharedSource\ModCommands.cs" Link="ModCommands.cs" />
+    <Compile Include="..\..\SharedProject\SharedSource\ShardServerName.cs" Link="ShardServerName.cs" />
+    <Compile Include="..\..\SharedProject\SharedSource\SettingsRestore.cs" Link="SettingsRestore.cs" />
+    <Compile Include="..\..\SharedProject\SharedSource\ModPanel.cs" Link="ModPanel.cs" />
+    <Compile Include="..\..\SharedProject\SharedSource\Split.cs" Link="Split.cs" />
+    <Compile Include="..\..\SharedProject\SharedSource\Channels\*.cs" Link="Channels\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lidgren игры из официального ссылочного пакета (J104): канал прямого IP проверяется вживую на петле. -->
+    <Reference Include="Lidgren.NetStandard">
+      <HintPath>$(NuGetPackageRoot)barotrauma.referenceassemblies.libraries\1.15.38.1\assemblies\Lidgren.NetStandard.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

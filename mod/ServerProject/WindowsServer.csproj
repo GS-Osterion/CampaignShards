@@ -1,0 +1,8 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PlatformName>Windows</PlatformName>
+    <DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+  </PropertyGroup>
+  <Import Project="ServerItems.props" />
+</Project>

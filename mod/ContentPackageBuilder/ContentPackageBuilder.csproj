@@ -1,0 +1,49 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- По шаблону BaseBaroPlugin (ContentPackageBuilder): собирает папку пакета в $(ModDeployDir)\$(ModName). -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+
+  <Import Project="..\BuildData.props" />
+
+  <UsingTask TaskName="ReplaceTokenInFile" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <FilePath ParameterType="System.String" Required="true" />
+      <Token ParameterType="System.String" Required="true" />
+      <Value ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs">
+      <![CDATA[
+        var text = System.IO.File.ReadAllText(FilePath);
+        text = text.Replace(Token, Value);
+        System.IO.File.WriteAllText(FilePath, text);
+      ]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="CopyModFiles" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <ModFiles Include="$(MSBuildThisFileDirectory)filelist.xml" />
+      <ModFiles Include="$(MSBuildThisFileDirectory)PluginInfo.xml" />
+      <ModFiles Include="$(MSBuildThisFileDirectory)..\README.md" />
+      <ModFilesDest Include="@(ModFiles->'$(ModDeployDir)\$(ModName)\%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(ModDeployDir)\$(ModName)" />
+    <ReplaceTokenInFile FilePath="%(ModFilesDest.Identity)" Token="%ModName%" Value="$(ModName)" />
+    <ReplaceTokenInFile FilePath="%(ModFilesDest.Identity)" Token="%ModVersion%" Value="$(ModVersion)" />
+    <!-- Контент-предметы (этап 5, J48): как есть, без подстановки токенов. -->
+    <ItemGroup>
+      <ModItems Include="$(MSBuildThisFileDirectory)Items\*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModItems)" DestinationFolder="$(ModDeployDir)\$(ModName)\Items" />
+    <!-- Тексты окна мода (J60): ванильные текстовые файлы, по языку на файл. -->
+    <ItemGroup>
+      <ModTexts Include="$(MSBuildThisFileDirectory)Texts\*.xml" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModTexts)" DestinationFolder="$(ModDeployDir)\$(ModName)\Texts" />
+  </Target>
+</Project>

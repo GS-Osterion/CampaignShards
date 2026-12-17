@@ -1,0 +1,42 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!--
+  Проверка CLAUDE.md ID8 (J17): каждый файл кода и контента под mod/ начинается строкой с меткой ИИ.
+  Нет метки -> сборка любого проекта (и dotnet test) падает с ошибкой ID8 и путём файла.
+-->
+<Project>
+  <UsingTask TaskName="CheckAiHeader" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Root ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Code Type="Fragment" Language="cs">
+      <![CDATA[
+        const string Mark = "Код написан ИИ: Claude (Anthropic) по постановке Lenin40k.";
+        var exts = new[] { ".cs", ".xml", ".props", ".targets", ".csproj", ".projitems", ".slnx", ".ps1", ".md" };
+        int bad = 0, total = 0;
+        foreach (var f in Directory.EnumerateFiles(Root, "*", SearchOption.AllDirectories))
+        {
+            var rel = f.Substring(Root.Length).Replace('\\', '/');
+            if (rel.Contains("/bin/") || rel.Contains("/obj/") || rel.StartsWith("bin/") || rel.StartsWith("obj/")) continue;
+            if (!exts.Contains(Path.GetExtension(f).ToLowerInvariant())) continue;
+            total++;
+            string first;
+            using (var r = new StreamReader(f, System.Text.Encoding.UTF8, true)) first = r.ReadLine() ?? "";
+            if (!first.Contains(Mark))
+            {
+                bad++;
+                Log.LogError(null, "ID8", null, f, 1, 1, 1, 1, "Нет метки ИИ первой строкой (CLAUDE.md ID8): «" + Mark + "»");
+            }
+        }
+        Log.LogMessage(MessageImportance.High, "ID8: проверено файлов " + total + ", без метки " + bad);
+      ]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="CheckAiHeaders" BeforeTargets="BeforeBuild">
+    <CheckAiHeader Root="$(MSBuildThisFileDirectory)" />
+  </Target>
+</Project>

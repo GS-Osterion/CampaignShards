@@ -1,0 +1,10 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Цели Server и Client (EN9); клиентская часть нужна каждому игроку -> синхронизируется (EN10, EN11). Платформы — все, что у игры (ID10, J102), как у официального плагина DLC H&H. -->
+<PluginInfos notsyncedinmultiplayer="false">
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/Server/%ModName%Server.dll" platforms="Windows" targets="Server" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/Client/%ModName%Client.dll" platforms="Windows" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Linux/Server/%ModName%Server.dll" platforms="Linux" targets="Server" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Linux/Client/%ModName%Client.dll" platforms="Linux" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Mac/Server/%ModName%Server.dll" platforms="Mac" targets="Server" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Mac/Client/%ModName%Client.dll" platforms="Mac" targets="Client" />
+</PluginInfos>

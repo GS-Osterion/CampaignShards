@@ -1,0 +1,10 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- J102 (ID10): в ClientProject и ServerProject по три проекта платформ (Windows, Linux, Mac) в одной папке; общий
+     obj\project.assets.json у них затирается -> каждому проекту своя промежуточная папка obj\<проект>\ (до импорта SDK). -->
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectDirectory.EndsWith(`ClientProject`))' == 'true' Or '$(MSBuildProjectDirectory.EndsWith(`ServerProject`))' == 'true'">
+    <BaseIntermediateOutputPath>obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <!-- сгенерированное соседних проектов платформ (obj\<другой>\) — не исходники этого -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

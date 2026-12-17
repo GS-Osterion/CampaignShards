@@ -1,0 +1,9 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- J102 (ID10): сборка под Linux, как официальный плагин DLC H&H (Linux/, Mac/); константа платформы — как в игре (gh:Barotrauma/BarotraumaShared/SharedSource/Plugins/PluginAssemblyInfo.cs:109). -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PlatformName>Linux</PlatformName>
+    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+  </PropertyGroup>
+  <Import Project="ClientItems.props" />
+</Project>

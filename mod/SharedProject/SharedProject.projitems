@@ -1,0 +1,10 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>3f5c2b8e-6d1a-4c8e-9b7a-2e4d5f6a7b8c</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)SharedSource\**\*.cs" />
+  </ItemGroup>
+</Project>

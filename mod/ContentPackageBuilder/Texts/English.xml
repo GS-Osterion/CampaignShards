@@ -1,0 +1,111 @@
+<!-- Код написан ИИ: Claude (Anthropic) по постановке Lenin40k. -->
+<!-- Тексты мода, видимые игроку (J60; словарь — J110; английский начисто — J112): формат ванильных текстов, один язык на файл (gh:Barotrauma/BarotraumaShared/SharedSource/ContentManagement/ContentFile/TextFile.cs). -->
+<!-- Glossary (vanilla English Barotrauma): shard = "campaign server", named by its server name; crew; sub; outpost; save; reserve bench; Human resources; Host Server; Join. Titles and buttons in sentence case, as vanilla dialogs ("Password required", "Load campaign"). Same keys and placeholders as Russian.xml (test TextsTests). -->
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <campaignshards.window.button>Campaign servers</campaignshards.window.button>
+  <campaignshards.window.tooltip>Other servers in this campaign, and moving between them</campaignshards.window.tooltip>
+  <campaignshards.window.title>Campaign servers</campaignshards.window.title>
+  <campaignshards.window.campaign.none>No shared campaign on this server: the mod isn't installed here, or no campaign is loaded.</campaignshards.window.campaign.none>
+  <campaignshards.window.campaign.player>You're playing on [server].</campaignshards.window.campaign.player>
+  <campaignshards.window.campaign.host>You're hosting [server].</campaignshards.window.campaign.host>
+  <campaignshards.window.shards>Other campaign servers</campaignshards.window.shards>
+  <campaignshards.window.shard.n>Campaign server [shard]</campaignshards.window.shard.n>
+  <campaignshards.window.shard.players>players: [players]</campaignshards.window.shard.players>
+  <campaignshards.window.shard.count>players: [count]</campaignshards.window.shard.count>
+  <campaignshards.window.shard.empty>no players</campaignshards.window.shard.empty>
+  <campaignshards.window.shard.pending>After this round → [line]</campaignshards.window.shard.pending>
+  <campaignshards.window.shard.moving>Moving → [line]. Getting your character ready, reconnecting in a few seconds…</campaignshards.window.shard.moving>
+  <campaignshards.window.shard.noroute>[line] — can't be reached with your connection</campaignshards.window.shard.noroute>
+  <campaignshards.window.shard.noroute.tip>This server hasn't shared an address for your type of connection yet (Steam or direct IP). It usually shows up within a minute or two.</campaignshards.window.shard.noroute.tip>
+  <campaignshards.window.shards.note>Between rounds you move straight away; during a round, you move when it ends (or right away, if you're at a friendly outpost). Reconnecting and joining the round happen automatically.</campaignshards.window.shards.note>
+  <campaignshards.window.shards.none>No other servers in this campaign are online yet. They'll show up here on their own, usually within a minute or two. A new campaign server appears when the crew splits up at a station.</campaignshards.window.shards.none>
+  <campaignshards.window.shards.none.host>No other servers in this campaign are online yet. The search runs on its own: the local network every 30 seconds, the Steam server list every 2 minutes. For a server on another network without Steam, enter its ip:port or SteamID64 below once — it will be remembered.</campaignshards.window.shards.none.host>
+  <campaignshards.window.shards.nomod>This server doesn't have the CampaignShards mod.</campaignshards.window.shards.nomod>
+  <campaignshards.window.answer.self>You're already on this server.</campaignshards.window.answer.self>
+  <campaignshards.window.answer.offline>[shard] isn't connected to this server right now. Try again in a minute.</campaignshards.window.answer.offline>
+  <campaignshards.window.answer.noroute>[shard] can't be reached with your connection — it hasn't shared an address for your type of connection yet (Steam or direct IP). Nothing has happened: your character stays here. Try again in a minute or two.</campaignshards.window.answer.noroute>
+  <campaignshards.window.answer.leavenow>"Leave now" is only available during a round, at a friendly outpost, while your character is alive.</campaignshards.window.answer.leavenow>
+  <campaignshards.window.answer.busy>You're already moving — wait for the reconnect.</campaignshards.window.answer.busy>
+  <campaignshards.window.answer.failed>Couldn't start the move to [shard]. Try again; if it keeps failing, check the server log for the reason.</campaignshards.window.answer.failed>
+  <campaignshards.window.move>Move</campaignshards.window.move>
+  <campaignshards.window.cancel>Cancel</campaignshards.window.cancel>
+  <campaignshards.window.reserve>Send bots to another crew's reserve bench</campaignshards.window.reserve>
+  <campaignshards.window.reserve.move>Send</campaignshards.window.reserve.move>
+  <campaignshards.window.reserve.pending>[bot] → [shard] reserve bench after this round</campaignshards.window.reserve.pending>
+  <campaignshards.window.reserve.note>The bot leaves when the round ends and the game saves, and joins the chosen crew's reserve bench.</campaignshards.window.reserve.note>
+  <campaignshards.window.split>Split up at a station</campaignshards.window.split>
+  <campaignshards.window.split.stay>Stay at the station (be off the sub when it departs)</campaignshards.window.split.stay>
+  <campaignshards.window.split.choose>Choose</campaignshards.window.split.choose>
+  <campaignshards.window.split.chosen>Chosen</campaignshards.window.split.chosen>
+  <campaignshards.window.split.state>Staying: [stayers]. Sub for those staying: [sub]. When the sub departs, everyone marked who is off the sub stays behind, and one of them hosts the new campaign server. Marks only last until the next departure.</campaignshards.window.split.state>
+  <campaignshards.window.split.nosubs>The campaign has no second sub. Buy one at the station to split up.</campaignshards.window.split.nosubs>
+  <campaignshards.window.teams>Other crews on the campaign map</campaignshards.window.teams>
+  <campaignshards.window.teams.line>[shard] — [location]</campaignshards.window.teams.line>
+  <campaignshards.window.host>Host: linking campaign servers</campaignshards.window.host>
+  <campaignshards.window.find>Find servers</campaignshards.window.find>
+  <campaignshards.window.searching>Searching the Steam server list…</campaignshards.window.searching>
+  <campaignshards.window.found>Campaign servers found: [count]</campaignshards.window.found>
+  <campaignshards.window.connect>Link</campaignshards.window.connect>
+  <campaignshards.window.address>ip:port or SteamID64 of a campaign server (for another network, without the Steam server list)</campaignshards.window.address>
+  <campaignshards.window.link.title>Link with [server]?</campaignshards.window.link.title>
+  <campaignshards.window.link.text>This server connects to that server of the same campaign: from then on they share the campaign bank, and players can move between them.</campaignshards.window.link.text>
+  <campaignshards.window.address.bad.title>Not an address</campaignshards.window.address.bad.title>
+  <campaignshards.window.address.bad.text>"[address]" isn't ip:port or a SteamID64. Check the address and try again.</campaignshards.window.address.bad.text>
+  <campaignshards.window.bank>Campaign bank and journal</campaignshards.window.bank>
+  <campaignshards.window.verbose>Detailed client log</campaignshards.window.verbose>
+  <campaignshards.window.logs>Logs and metrics</campaignshards.window.logs>
+  <campaignshards.window.recent>Recent mod messages</campaignshards.window.recent>
+  <campaignshards.transfer.move.title>Move to [shard]?</campaignshards.transfer.move.title>
+  <campaignshards.transfer.move.go>Move</campaignshards.transfer.move.go>
+  <campaignshards.transfer.move.now.text>Your character moves to [shard] now, with everything they're carrying. Bots following an order you gave come along (their orders are cleared). The game reconnects you and joins the round automatically.</campaignshards.transfer.move.now.text>
+  <campaignshards.transfer.move.round.text>A round is in progress. With "After this round", you finish the round here and move just before the game saves, with whatever your character is carrying then. The game then reconnects you to [shard] and joins its round automatically. You can cancel in the mod window until the round ends.</campaignshards.transfer.move.round.text>
+  <campaignshards.transfer.move.atend>After this round</campaignshards.transfer.move.atend>
+  <campaignshards.transfer.move.leavenow>Leave now</campaignshards.transfer.move.leavenow>
+  <campaignshards.transfer.leavenow.text>You're at a friendly outpost, so you can leave now. Items you picked up this round are dropped and stay on this server; items you had at the last save come with you. Injuries, afflictions, experience and skills come as they are. Bots following an order you gave leave with you under the same rules.</campaignshards.transfer.leavenow.text>
+  <campaignshards.transfer.reserve.title>Send the bot to another crew's reserve bench?</campaignshards.transfer.reserve.title>
+  <campaignshards.transfer.reserve.text>Which campaign server should [bot] go to? The bot leaves when the round ends and the game saves — with whatever items and injuries it has then, and no orders — and joins that crew's reserve bench (Human resources). You can cancel in the mod window until the round ends.</campaignshards.transfer.reserve.text>
+  <campaignshards.transfer.unreserve.title>Keep [bot] in your crew?</campaignshards.transfer.unreserve.title>
+  <campaignshards.transfer.unreserve.text>[bot] stays in your crew and won't go to the reserve bench of [shard] when the round ends.</campaignshards.transfer.unreserve.text>
+  <campaignshards.transfer.unreserve.go>Keep the bot</campaignshards.transfer.unreserve.go>
+  <campaignshards.transfer.cancel.title>Cancel the move to [shard]?</campaignshards.transfer.cancel.title>
+  <campaignshards.transfer.cancel.text>Your character stays on this server and won't move to [shard] when the round ends. You can ask again from the mod window.</campaignshards.transfer.cancel.text>
+  <campaignshards.transfer.cancel.go>Cancel the move</campaignshards.transfer.cancel.go>
+  <campaignshards.transfer.refused.title>Couldn't move</campaignshards.transfer.refused.title>
+  <campaignshards.map.team>Crew: [shard]</campaignshards.map.team>
+  <campaignshards.split.stay.title>Stay at the station?</campaignshards.split.stay.title>
+  <campaignshards.split.stay.text>If you're off the sub when it departs, you stay here with the [sub], on a separate server in the same campaign. Bots following an order you gave stay with you (their orders are cleared). Stay?</campaignshards.split.stay.text>
+  <campaignshards.split.unstay.title>Leave with the sub?</campaignshards.split.unstay.title>
+  <campaignshards.split.unstay.text>You're no longer marked to stay: when the sub departs, you leave with it as usual, even if you're off it.</campaignshards.split.unstay.text>
+  <campaignshards.split.stay.refused.title>Can't stay here</campaignshards.split.stay.refused.title>
+  <campaignshards.split.stay.refused.text>You can only stay behind at a station, and only if the campaign has a second sub. Your mark wasn't set.</campaignshards.split.stay.refused.text>
+  <campaignshards.split.sub.title>Keep the [sub] for those staying?</campaignshards.split.sub.title>
+  <campaignshards.split.sub.text>Those who stay at the station keep the [sub]; everyone else leaves on the other sub.</campaignshards.split.sub.text>
+  <campaignshards.split.host.title>You're hosting the new campaign server</campaignshards.split.host.title>
+  <campaignshards.split.host.text>Your crew now plays on its own campaign server. The save "[save]" is already in your multiplayer saves. Click "[hostserver]", then in the lobby choose "[campaign]" → "[loadcampaign]" → "[save]". The others will join you.</campaignshards.split.host.text>
+  <campaignshards.split.follow.title>Your crew has split off</campaignshards.split.follow.title>
+  <campaignshards.split.follow.text>Your crew now plays on its own campaign server, hosted by [host] (save "[save]"). Connect once [host] has started the server.</campaignshards.split.follow.text>
+  <campaignshards.split.follow.connect>Connect</campaignshards.split.follow.connect>
+  <campaignshards.storage.lost.title>Taken by another crew</campaignshards.storage.lost.title>
+  <campaignshards.storage.lost.text>Another crew took [item] from the outpost's shared storage just before you — it's gone.</campaignshards.storage.lost.text>
+  <campaignshards.clock.title>Windows clock isn't synced</campaignshards.clock.title>
+  <campaignshards.clock.text>Internet time sync is off on this computer. Shared outpost storage compares clocks between computers, and if one is off by more than a minute, items can be duplicated or lost. To turn it on: Settings → Time &amp; language → Date &amp; time → "Set time automatically", then "Sync now".</campaignshards.clock.text>
+  <campaignshards.arrival.title>Your character is on another campaign server</campaignshards.arrival.title>
+  <campaignshards.arrival.item>[name] ([shard])</campaignshards.arrival.item>
+  <campaignshards.arrival.bring.text>You have characters on other servers in this campaign: [list]. Bring one here, or start a new one? The character you pick arrives at the next save on their server (right away if no round is running there), replacing the new character if the game has already given you one.</campaignshards.arrival.bring.text>
+  <campaignshards.arrival.bring>Bring [name] ([shard])</campaignshards.arrival.bring>
+  <campaignshards.arrival.new>New character</campaignshards.arrival.new>
+  <campaignshards.arrival.keep.text>You're playing [local], a new character, and you have more on other campaign servers: [list]. Keep playing [local], or bring one here? The character you pick arrives at the next save on their server (right away if no round is running there) with their experience and skills; [local] is removed and their items go to the new arrival.</campaignshards.arrival.keep.text>
+  <campaignshards.arrival.keep>Keep [local]</campaignshards.arrival.keep>
+  <campaignshards.arrival.swap.text>You have [local] here, and on other campaign servers: [list]. You can have one character per server. Play [local], or swap: [local] leaves for the chosen server at the next save here, then that character comes here at the next save on their server.</campaignshards.arrival.swap.text>
+  <campaignshards.arrival.local>Play [local]</campaignshards.arrival.local>
+  <campaignshards.arrival.swap>Swap with [name] ([shard])</campaignshards.arrival.swap>
+  <campaignshards.arrival.byaddress>You joined without a Steam account, so these characters were matched by your connection address — and several people can share one address. Only take your own.</campaignshards.arrival.byaddress>
+  <campaignshards.arrival.error.busy>Couldn't do that: another server is already taking the character from [shard]. Pick again.</campaignshards.arrival.error.busy>
+  <campaignshards.arrival.error.gone>Couldn't do that: the character is no longer on [shard] (they died, left, or their player joined there). Pick again.</campaignshards.arrival.error.gone>
+  <campaignshards.arrival.error.failed>Couldn't do that: [shard] failed to hand the character over (see that server's log for the reason). Pick again.</campaignshards.arrival.error.failed>
+  <campaignshards.arrival.error.left>Couldn't do that: your character here failed to leave for [shard] (see this server's log for the reason). Pick again.</campaignshards.arrival.error.left>
+  <campaignshards.arrival.error.lost>Couldn't do that: the transfer from [shard] failed and the character stayed there. Pick again.</campaignshards.arrival.error.lost>
+  <campaignshards.terminal.on>[terminal on]</campaignshards.terminal.on>
+  <campaignshards.terminal.off>[terminal off]</campaignshards.terminal.off>
+  <campaignshards.terminal.notsent>[terminal off: not sent]</campaignshards.terminal.notsent>
+</infotexts>
